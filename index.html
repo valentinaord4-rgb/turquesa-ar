@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turquesa AR · Protege lo que no ves</title>
+<meta name="description" content="Mini-escenario AR de Turquesa, bloqueador mineral biodegradable (marca ficticia). Hecho en Vectary.">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root{--agua:#0B4A55;--turquesa:#2EC4C4;--espuma:#F3FAF8;--arena:#EBD8AF;--coral:#FF6B57;--tinta:#082C33}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);
+       background:linear-gradient(var(--espuma) 0 58%, var(--turquesa) 58% 100%);display:flex;flex-direction:column;min-height:100svh}
+  header{padding:18px 20px 0}
+  .marca{font-weight:900;letter-spacing:.02em;font-size:15px;color:var(--agua)}
+  h1{margin:4px 0 0;font-size:clamp(28px,7vw,44px);line-height:1.02;color:var(--agua)}
+  model-viewer{flex:1;width:100%;min-height:58svh;--poster-color:transparent;background:transparent}
+  .ar-btn{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);border:0;border-radius:999px;
+          background:var(--coral);color:#fff;font:700 18px/1 system-ui,sans-serif;padding:16px 26px;min-height:52px;white-space:nowrap;
+          box-shadow:0 6px 18px rgba(8,44,51,.25)}
+  .ar-btn:focus-visible{outline:3px solid var(--agua);outline-offset:3px}
+  footer{background:var(--agua);color:var(--espuma);padding:16px 20px 22px;font-size:15px}
+  footer ol{margin:6px 0 8px;padding-left:20px}
+  footer small{opacity:.8}
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">TURQUESA · bloqueador mineral biodegradable</div>
+  <h1>Protege lo que no ves</h1>
+</header>
+<model-viewer id="escena" src="turquesa.glb" alt="Isla en miniatura con palmera, sombrilla y el frasco Turquesa; debajo, a través del agua, un arrecife con corales"
+  ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+  camera-orbit="-8deg 70deg auto" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral">
+  <button slot="ar-button" class="ar-btn">Ver en mi mesa (AR)</button>
+</model-viewer>
+<footer>
+  <ol>
+    <li>Toca <b>Ver en mi mesa (AR)</b> y da permiso a la cámara.</li>
+    <li>Apunta a una mesa o escritorio y mueve el celular despacio.</li>
+    <li>Rodea la isla y asómate bajo el agua para ver el arrecife.</li>
+  </ol>
+  <small>Escena creada en Vectary por Valentina Ordonez. Marca ficticia con fines académicos.</small>
+</footer>
+</body>
+</html>
